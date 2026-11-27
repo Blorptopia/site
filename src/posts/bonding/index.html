@@ -1,0 +1,108 @@
+{% extends "posts/base.html" %}
+
+{% block head -%}
+	{{ super() }}
+	<script src="visualizations/fail-over.ts" type="module" async></script>
+	<script src="visualizations/partitioning.ts" type="module" async></script>
+{% endblock %}
+{% set sources = [
+	"networklessons",
+	"linux-bonding-driver",
+	"linux-bonding-wiki",
+	"aruba-lacp-keys"
+]%}
+{% macro source_ref(id) %}<sup><a href="#source-{{ id }}">{{ sources.index(id) + 1 }}</a></sup>{% endmacro %}
+{% macro visualization_error() %}
+	<h3>Visualization</h3>
+	<p>This visualization has not loaded yet</p>
+	<noscript>
+		<p>Hint: you have JavaScript disabled / your browser doesn't support JS</p>
+	</noscript>
+{% endmacro %}
+{% block post_content -%}
+	<h1>{{ post_metadata.title }}</h1>
+	<p>
+		This post will go into the details of how joining multiple network ports into one works. This is intended for you if you don't have a full grasp of how bonding works, however it assumes knowledge of MAC and IP addresses.
+	</p>
+	<h2>A simple connection</h2>
+	<p>
+	Let's start with a simple connection between your PC and a switch. In comparison to a <a href="https://en.wikipedia.org/wiki/Ethernet_hub">hub</a>, a switch <em>tries</em> to avoid broadcasting every Ethernet frame and instead only sending it to the port where the target device is. To do this, the switch sniffs the source MAC in every Ethernet frame sent from that port{{ source_ref("networklessons")}}, and clears it if it hasn't been used for a while. 
+	</p>
+	<h2>Fail-over</h2>
+	<p>
+		But what if you want to allow one connection to go fail without loosing connection between your PC and your switch? This is great if you want to rewire without downtime, or if you just want to be a bit trigger-happy with pulling out cables.
+	</p>
+	<video src="images/downtime.mp4" autoplay loop muted alt="Person sitting on the floor pulling out ethernet cables from a D-Link switch"></video>
+	<p>Illustration by bussnissman</p>
+	<p>
+		Fail-over works by keeping one "active" connection and the rest as passive connections (doing nothing). Once the active connection goes down, you switch to the best suited passive connection. To detect that an interface is down, Ethernet uses <a href="https://en.wikipedia.org/wiki/Autonegotiation">link pulses</a>.
+	</p>
+	<bb-bonding-fail-over-visualization class="visualization">{{ visualization_error() }}</bb-bonding-fail-over-visualization>
+	<p>
+	However, when the active connection is switched, the switch's <a href="https://en.wikipedia.org/wiki/Forwarding_information_base">MAC table</a> still points to the old active connection's port until another frame is sent through the active connection. To solve this, Linux supports sending an <a href="https://en.wikipedia.org/wiki/Neighbor_Discovery_Protocol#:~:text=or%20unsolicited">unsolicited neighbor advertisement</a> whenever the active connection is switched. Note that the switch only cares about the source MAC address in the Ethernet frame, so you could send an initial ping if you wanted instead.
+	</p>
+	<p>
+		Fail-over doesn't rely on any state on the switch, instead all state is tracked on your PC. This means there is nothing preventing you from using fail-over across multiple switches.
+	</p>
+	<h2>LACP</h2>
+	<p>
+		While fail-over is nice, it does not allow you to combine the total bandwidth of all ports on in the bond. This is where LACP comes in, as it allows distributing traffic across multiple ports.
+	</p>
+	<p>
+		This works by having your computer send an LACP message to the switch on each port in the bond every 30s, telling the switch its MAC address and LACP key.
+	</p>
+	<p>
+	The LACP key is just a number to differentiate multiple bonds by the same MAC address. Note that Linux does not auto generate this, and if needed you need to set <a href="https://www.kernel.org/doc/Documentation/networking/bonding.txt#:~:text=ad%5Fuser%5Fport%5Fkey"><code>ad_user_port_key</code></a>.
+	</p>
+	<h3>The balancing of conversations</h3>
+	<p>
+		While you could distribute traffic by using round robin across the connections, this <a href="https://fasterdata.es.net/network-tuning/tcp-issues-explained/packet-ordering-new/">causes decreased performance in protocols like TCP</a> because packet ordering isn't preserved. To solve this, the LACP spec mandates sending frames that are part of the same conversation over the same port.
+	</p>
+	<p>
+	<p>
+		Now what is a conversation? Well, that is never <em>really</em> defined by the spec
+	</p>
+	<p>
+		In reality, that means that we have different modes (called <a href="https://docs.kernel.org/networking/bonding.html#:~:text=1%2E-,xmit%5Fhash%5Fpolicy"><code>xmit_hash_policy</code></a> in the Linux kernel) for how to split traffic across ports.
+	</p>
+	<p>
+		The default on Linux is to keep any communication between a pair of source and destination mac addresses on the same interface. 
+	</p>
+	<bb-bonding-partitioning-visualization targetips="[&quot;10.0.0.1&quot;, &quot;10.0.0.50&quot;, &quot;10.0.0.244&quot;]">{{ visualization_error() }}</bb-bonding-partitioning-visualization>
+	<p>
+		However, any traffic that has to reach your LAN's gateway always has the same destination mac (the gateways'). This leads to traffic not being distributed evenly when going out on the internet.
+	</p>
+	<bb-bonding-partitioning-visualization targetips="[&quot;1.1.1.1&quot;, &quot;8.8.8.8&quot;, &quot;8.4.4.8&quot;, &quot;1.0.0.1&quot;]">{{ visualization_error() }}</bb-bonding-partitioning-visualization>
+	<p>
+		To solve this, a layer 3 mode was added that keeps communication between a pair of source and destination IPs on the same interface. This allows you to distribute traffic to the internet evenly, however the balance is thrown off when downloading large amounts from one host.
+	</p>
+	<bb-bonding-partitioning-visualization strategy="3" targetips="[&quot;10.0.0.1&quot;, &quot;10.0.0.50&quot;, &quot;10.0.0.244&quot;]">{{ visualization_error() }}</bb-bonding-partitioning-visualization>
+	<p>
+		To solve this, Linux added a layer 4 mode which includes port addresses too. 
+	</p>
+	<bb-bonding-partitioning-visualization strategy="4" targetips="[&quot;8.8.8.8&quot;]">{{ visualization_error() }}</bb-bonding-partitioning-visualization>
+	<p>
+		This still isn't perfect however, as protocols like HTTP/2 and QUIC multiplex requests across one port. However this is the best we can do today.
+	</p>
+	<p>
+		Note that there may not always be an IP address or port number in the packet, in which case Linux falls back to the previous mode.
+	</p>
+	<p>
+		There are a few other modes which you can find in <a href="https://docs.kernel.org/networking/bonding.html#:~:text=1%2E-,xmit%5Fhash%5Fpolicy"</a>the Linux kernel's documentation</a>, however none relevant to this post.
+	</p>
+	<h3>Active vs passive</h3>
+	<p>
+		You can set a port to either active or passive when using LACP. When a port is active, it _actively_ starts the negotiation, while a passive port never starts the negotiation itself.
+	</p>
+	<p>
+		The reason you would want to use a passive port is if you are making something that <em>optionally</em> supports LACP and you want to avoid the bandwidth usage if the device you are plugging into it doesn't use LACP.
+	</p>
+	<h2>References</h2>
+	<ol>
+		<li><a id="source-networklessons" href="https://networklessons.com/switching/how-does-a-switch-learn-mac-addresses">Networklessons' "How does a switch learn mac addresses"</a></li>
+		<li><a id="source-linux-bonding-driver" href="https://github.com/torvalds/linux/tree/master/drivers/net/bonding">Linux bonding driver</a></li>
+		<li><a id="source-linux-bonding-wiki" href="https://wiki.linuxfoundation.org/networking/bonding">Linux bonding driver wiki</a></li>
+		<li><a id="source-aruba-lacp-keys" href="https://arubanetworking.hpe.com/techdocs/AOS-S/16.10/MRG/WB/content/wc/usi-key-con-dyn-lac-tru-con.htm">Using keys to control dynamic LACP trunk configuration</a></li>
+	</ol>
+
+{% endblock %}
