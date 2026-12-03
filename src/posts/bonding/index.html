@@ -70,7 +70,7 @@
 	</p>
 	<bb-bonding-partitioning-visualization targetips="[&quot;10.0.0.1&quot;, &quot;10.0.0.50&quot;, &quot;10.0.0.244&quot;]">{{ visualization_error() }}</bb-bonding-partitioning-visualization>
 	<p>
-		However, any traffic that has to reach your LAN's gateway always has the same destination mac (the gateways'). This leads to traffic not being distributed evenly when going out on the internet.
+		This works, however it struggles when you have clients that are downloading a lot from one host. This is especially noticeable when downloading from the internet, as the destination MAC address is always your gateway's.
 	</p>
 	<bb-bonding-partitioning-visualization targetips="[&quot;1.1.1.1&quot;, &quot;8.8.8.8&quot;, &quot;8.4.4.8&quot;, &quot;1.0.0.1&quot;]">{{ visualization_error() }}</bb-bonding-partitioning-visualization>
 	<p>
