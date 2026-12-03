@@ -1,0 +1,26 @@
+[
+	{
+		"portIndex": 0,
+		"connectionId": 0,
+		"mac": {
+			"source": "22:D6:DE:BD:BC:A2",
+			"target": "C7:64:C6:85:C1:BA"
+		}
+	},
+	{
+		"portIndex": 0,
+		"connectionId": 0,
+		"mac": {
+			"source": "22:D6:DE:BD:BC:A2",
+			"target": "C7:64:C6:85:C1:BA"
+		}
+	},
+	{
+		"portIndex": 1,
+		"connectionId": 1,
+		"mac": {
+			"source": "FF:CE:3C:FC:A2:DF",
+			"target": "FF:CE:3C:FC:A2:DF"
+		}
+	}
+]

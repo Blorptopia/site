@@ -1,0 +1,38 @@
+[
+	{
+		"portIndex": 0,
+		"connectionId": 0,
+		"ip": {
+			"source": "10.0.0.135",
+			"target": "1.1.1.1"
+		},
+		"port": {
+			"source": 35353,
+			"target": 80
+		}
+	},
+	{
+		"portIndex": 1,
+		"connectionId": 1,
+		"ip": {
+			"source": "10.0.0.135",
+			"target": "1.1.1.1"
+		},
+		"port": {
+			"source": 9999,
+			"target": 80
+		}
+	},
+	{
+		"portIndex": 0,
+		"connectionId": 0,
+		"ip": {
+			"source": "10.0.0.135",
+			"target": "1.1.1.1"
+		},
+		"port": {
+			"source": 35353,
+			"target": 80
+		}
+	}
+]

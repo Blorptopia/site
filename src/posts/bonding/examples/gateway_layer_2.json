@@ -1,0 +1,38 @@
+[
+	{
+		"portIndex": 0,
+		"connectionId": 0,
+		"mac": {
+			"source": "22:D6:DE:BD:BC:A2",
+			"target": "C7:64:C6:85:C1:BA"
+		},
+		"ip": {
+			"source": "10.0.0.135",
+			"target": "1.1.1.1"
+		}
+	},
+	{
+		"portIndex": 0,
+		"connectionId": 1,
+		"mac": {
+			"source": "22:D6:DE:BD:BC:A2",
+			"target": "C7:64:C6:85:C1:BA"
+		},
+		"ip": {
+			"source": "10.0.0.135",
+			"target": "8.8.8.8"
+		}
+	},
+	{
+		"portIndex": 0,
+		"connectionId": 0,
+		"mac": {
+			"source": "22:D6:DE:BD:BC:A2",
+			"target": "C7:64:C6:85:C1:BA"
+		},
+		"ip": {
+			"source": "10.0.0.135",
+			"target": "3.3.3.3"
+		}
+	}
+]
