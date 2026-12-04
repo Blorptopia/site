@@ -32,9 +32,16 @@ export class PacketRoutingVisualizationElement extends LitElement {
 				<div class="packets">
 					${map(packets, (packet) => html`
 						<div class="packet" data-connection-id=${ifDefined(packet.connectionId)}>
-							<span ?hidden=${packet.mac === undefined}>MAC: <span class="value">${packet.mac?.source}</span> -&gt; <span class="value">${packet.mac?.target}</span></span>
-							<span ?hidden=${packet.ip === undefined}>IP: <span class="value">${packet.ip?.source}</span> -&gt; <span class="value">${packet.ip?.target}</span></span>
-							<span ?hidden=${packet.port === undefined}>Port: <span class="value">${packet.port?.source}</span> -&gt; <span class="value">${packet.port?.target}</span></span>
+							<span class="key" ?hidden=${packet.mac?.source === undefined}>Source MAC</span>
+							<span class="value" ?hidden=${packet.mac?.source === undefined}>${packet.mac?.source}</span>
+							<span class="key" ?hidden=${packet.mac?.target === undefined}>Destination MAC</span>
+							<span class="value" ?hidden=${packet.mac?.target=== undefined}>${packet.mac?.target}</span>
+							<span class="key" ?hidden=${packet.ip?.source === undefined}>Source IP</span>
+							<span class="value" ?hidden=${packet.ip?.source === undefined}>${packet.ip?.source}</span>
+							<span class="key" ?hidden=${packet.ip?.target === undefined}>Destination IP</span>
+							<span class="value" ?hidden=${packet.ip?.target === undefined}>${packet.ip?.target}</span>
+							<span class="key" ?hidden=${packet.port === undefined}>
+							<span class="value" ?hidden=${packet.port === undefined}>${packet.port?.source} -&gt; ${packet.port?.target}</span>
 						</div>
 					`)}
 				</div>
@@ -67,8 +74,9 @@ export class PacketRoutingVisualizationElement extends LitElement {
 
 			padding: .25rem;
 
-			display: flex;
-			flex-direction: column;
+			display: grid;
+			grid-template-columns: max-content max-content;
+			column-gap: 1rem;
 		}
 	`;
 }
