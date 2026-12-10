@@ -191,4 +191,4 @@ Disallow: /
 User-Agent: CCBot
 Disallow: /
 
-Sitemap: {{ public_origin }}/sitemap.xml
+Sitemap: {{ ssg.public_origin }}/sitemap.xml

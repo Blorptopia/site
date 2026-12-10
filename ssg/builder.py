@@ -171,16 +171,17 @@ class _BuildContext:
 		Additional context:
 			len:
 				The stdlib :func:`len` function
-			template_name:
-				The name of the template
-			template_path:
-				The template path passed into this function
-			open_relative:
-				A function that allows you to open a file relative to the template's parent directory
-			ssg_live_reload:
-				If live reload is enabled
-			public_origin:
-				The origin the site will be served on
+			ssg:
+				template_name:
+					The name of the template
+				template_path:
+					The template path passed into this function
+				open_relative:
+					A function that allows you to open a file relative to the template's parent directory
+				live_reload:
+					If live reload is enabled
+				public_origin:
+					The origin the site will be served on
 
 		Arguments:
 			template_path:
@@ -209,11 +210,13 @@ class _BuildContext:
 		context = context or {}
 		context.update({
 			"len": len,
-			"template_name": template_name,
-			"template_path": template_path,
-			"open_relative": lambda sub_path: open(template_path.parent / sub_path),
-			"ssg_live_reload": self._live_reload,
-			"public_origin": self._public_origin
+			"ssg": {
+				"template_name": template_name,
+				"template_path": template_path,
+				"open_relative": lambda sub_path: open(template_path.parent / sub_path),
+				"live_reload": self._live_reload,
+				"public_origin": self._public_origin
+			},
 		})
 
 		output = template.render(**context)

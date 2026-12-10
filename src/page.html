@@ -6,7 +6,7 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 		{# Webmention support #}
-		<link rel="webmention" href="https://webmention.io/{{ public_origin.split("://")[1] }}/webmention" />
+		<link rel="webmention" href="https://webmention.io/{{ ssg.public_origin.split("://")[1] }}/webmention" />
 
 		{# SEO #}
 		<meta name="theme-color" content="#e74c3c">
@@ -15,7 +15,7 @@
 		{# Imports #}
 		<link rel="stylesheet" href="/global.css">
 		<link href="/atom.xml" type="application/atom+xml" rel="alternate" title="Atom feed">
-		{% if ssg_live_reload %}
+		{% if ssg.live_reload %}
 			<script src="/live_reload.ts" type="module" async></script>
 		{% endif %}
 

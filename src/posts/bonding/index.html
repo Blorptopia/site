@@ -68,19 +68,19 @@
 	<p>
 		The default on Linux is to keep any communication between a pair of source and destination mac addresses on the same interface. 
 	</p>
-	<bb-bonding-packet-routing-visualization packets="{{ open_relative("examples/mac_address.json").read() | escape }}">{{ visualization_error() }}</bb-bonding-packet-routing-visualization>
+	<bb-bonding-packet-routing-visualization packets="{{ ssg.open_relative("examples/mac_address.json").read() | escape }}">{{ visualization_error() }}</bb-bonding-packet-routing-visualization>
 	<p>
 		This works, however it struggles when you have clients that are downloading a lot from one host. This is especially noticeable when downloading from the internet, as the destination MAC address is always your gateway's.
 	</p>
-	<bb-bonding-packet-routing-visualization packets="{{ open_relative("examples/gateway_layer_2.json").read() | escape }}">{{ visualization_error() }}</bb-bonding-packet-routing-visualization>
+	<bb-bonding-packet-routing-visualization packets="{{ ssg.open_relative("examples/gateway_layer_2.json").read() | escape }}">{{ visualization_error() }}</bb-bonding-packet-routing-visualization>
 	<p>
 		To solve this, a layer 3 mode was added that keeps communication between a pair of source and destination IPs on the same interface. This allows you to distribute traffic to the internet evenly, however the balance is thrown off when downloading large amounts from one host.
 	</p>
-	<bb-bonding-packet-routing-visualization packets="{{ open_relative("examples/layer_3.json").read() | escape }}">{{ visualization_error() }}</bb-bonding-packet-routing-visualization>
+	<bb-bonding-packet-routing-visualization packets="{{ ssg.open_relative("examples/layer_3.json").read() | escape }}">{{ visualization_error() }}</bb-bonding-packet-routing-visualization>
 	<p>
 		To solve this, Linux added a layer 4 mode which includes port addresses too. 
 	</p>
-	<bb-bonding-packet-routing-visualization packets="{{ open_relative("examples/layer_4.json").read() | escape }}">{{ visualization_error() }}</bb-bonding-packet-routing-visualization>
+	<bb-bonding-packet-routing-visualization packets="{{ ssg.open_relative("examples/layer_4.json").read() | escape }}">{{ visualization_error() }}</bb-bonding-packet-routing-visualization>
 	<p>
 		This still isn't perfect however, as protocols like HTTP/2 and QUIC multiplex requests across one port. However this is the best we can do today.
 	</p>

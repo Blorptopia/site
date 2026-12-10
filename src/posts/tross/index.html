@@ -16,17 +16,17 @@
 			Serializing is the part of taking an array of records and converting them into a string to write to the CSV file.
 			So you would need to take something like
 		</p>
-		<bb-syntax-highlighting language="json" contents="{{ open_relative("examples/basic.json").read() | escape }}"></bb-syntax-highlighting>
+		<bb-syntax-highlighting language="json" contents="{{ ssg.open_relative("examples/basic.json").read() | escape }}"></bb-syntax-highlighting>
 		<p>
 			and turn it into
 		</p>
-		<bb-syntax-highlighting language="csv" contents="{{ open_relative("examples/basic.csv").read() | escape }}"></bb-syntax-highlighting>
+		<bb-syntax-highlighting language="csv" contents="{{ ssg.open_relative("examples/basic.csv").read() | escape }}"></bb-syntax-highlighting>
 		<p>
 			This contains two parts, the header line describing the names of the columns, and then each subsequent line is the values of rows.
 
 			If we ignore that the input can contain control characters for a minute, this is actually quite easy to implement
 		</p>
-		<bb-syntax-highlighting language="typescript" contents="{{ open_relative("examples/simple_serializer.ts").read() | escape }}"></bb-syntax-highlighting>
+		<bb-syntax-highlighting language="typescript" contents="{{ ssg.open_relative("examples/simple_serializer.ts").read() | escape }}"></bb-syntax-highlighting>
 		<p>
 			The reason we are taking in columns explicitly here instead of detecting it from the first row is that the columns can never change, and we also need to emit the header line even if no rows are present.
 		</p>
@@ -35,25 +35,25 @@
 			The simple setup described above works really well as long as none of the control characters like newlines or commas are included in the input.
 			If we imagine this input
 		</p>
-		<bb-syntax-highlighting language="typescript" contents="{{ open_relative("examples/with_newlines.json").read() | escape }}"></bb-syntax-highlighting>
+		<bb-syntax-highlighting language="typescript" contents="{{ ssg.open_relative("examples/with_newlines.json").read() | escape }}"></bb-syntax-highlighting>
 		<p>
 			the current code would turn that into
 		</p>
-		<bb-syntax-highlighting language="csv" contents="{{ open_relative("examples/broken_with_newlines.csv").read() | escape }}"></bb-syntax-highlighting>
+		<bb-syntax-highlighting language="csv" contents="{{ ssg.open_relative("examples/broken_with_newlines.csv").read() | escape }}"></bb-syntax-highlighting>
 		<p>
 			which would be really confusing to parse. CSV solves this by allowing you to escape values by quoting them
 		</p>
-		<bb-syntax-highlighting language="csv" contents="{{ open_relative("examples/with_newlines.csv").read() | escape }}"></bb-syntax-highlighting>
+		<bb-syntax-highlighting language="csv" contents="{{ ssg.open_relative("examples/with_newlines.csv").read() | escape }}"></bb-syntax-highlighting>
 		<p>which makes it slightly easier to understand. The same thing goes for commas</p>
-		<bb-syntax-highlighting language="csv" contents="{{ open_relative("examples/comma.csv").read() | escape }}"></bb-syntax-highlighting>
+		<bb-syntax-highlighting language="csv" contents="{{ ssg.open_relative("examples/comma.csv").read() | escape }}"></bb-syntax-highlighting>
 		<p>
 			However what about double quotes itself? Well that is solved by quoting the column and converting quotes inside the column to double quotes to differentiate themselves from quotes at the start and end of a column
 		</p>
-		<bb-syntax-highlighting language="csv" contents="{{ open_relative("examples/quote.csv").read() | escape }}"></bb-syntax-highlighting>
+		<bb-syntax-highlighting language="csv" contents="{{ ssg.open_relative("examples/quote.csv").read() | escape }}"></bb-syntax-highlighting>
 		<p>
 			In the end we end up with an <code>escapeValue</code> function that we pass all values through
 		</p>
-		<bb-syntax-highlighting language="typescript" contents="{{ open_relative("examples/escape_value.ts").read() | escape }}"></bb-syntax-highlighting>
+		<bb-syntax-highlighting language="typescript" contents="{{ ssg.open_relative("examples/escape_value.ts").read() | escape }}"></bb-syntax-highlighting>
 
 		<section id="streaming-serializing">
 			<h3>Streaming</h3>
@@ -76,7 +76,7 @@
 
 				We do this with a custom pull-based worker pool instead of a normal push-based worker pool as it allows the user to feed us whatever sized chunks and as long as our buffer is large enough when a worker is available, we send the optimal task size to the worker. The pull based worker pool is also built around a poll function, not a <code>AsyncIterator</code>.
 			</p>
-			<bb-syntax-highlighting language="typescript" contents="{{ open_relative("examples/poll_vs_iterator.ts").read() | escape }}"></bb-syntax-highlighting>
+			<bb-syntax-highlighting language="typescript" contents="{{ ssg.open_relative("examples/poll_vs_iterator.ts").read() | escape }}"></bb-syntax-highlighting>
 			<p>
 				While yes you should <em>generally</em> follow standards, the reason I decided to deviate was that an <code>AsyncIterator</code> holds a value pending at all times, instead of poll where the value is only generated <em>when requested</em>. This is one of the things allowing us to change the prioritization of tasks right up until we sent it to the worker.
 			</p>
@@ -147,7 +147,7 @@
 
 			However there's one CSV feature not mentioned yet: the separator header
 		</p>
-		<bb-syntax-highlighting language="csv" contents="{{ open_relative("examples/seperator_header.csv").read() | escape}}"></bb-syntax-highlighting>
+		<bb-syntax-highlighting language="csv" contents="{{ ssg.open_relative("examples/seperator_header.csv").read() | escape}}"></bb-syntax-highlighting>
 		<p>
 			This is non-standard and from what I can find, is only used by some Microsoft products.
 			I'm going to leave it up to you to figure out how you would implement it yourself. Good luck!
