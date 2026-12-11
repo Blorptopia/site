@@ -1,0 +1,15 @@
+{% extends "projects/base.html" %}
+{% block page_content %}
+	{{ super() }}
+	<h2>What does it do?</h2>
+	<p>
+		A system to track <em>what</em> inventory we have, and who is borrowing it and making sure it gets back on time.
+	</p>
+	<p>
+		To do this, every item is tracked and emails are sent out if items are overdue.
+	</p>
+	<h2>Security</h2>
+	<p>
+		Since <a href="/projects/gate">Gate</a> was not made at this time, we made our own authentication system. This supported both passwords and passkeys.
+	</p>
+{% endblock %}

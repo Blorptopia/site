@@ -1,0 +1,15 @@
+{
+	"display_name": "Universal",
+	"summary": "Inventory management system for handling loaning out equipment",
+	"developed_with": {
+		"employer": "drammen_kommune",
+		"developers": 4
+	},
+	"tags": [
+		"python",
+		"svelte",
+		"typescript"
+	],
+	"created_at": "2024-06-29",
+	"links": {}
+}
