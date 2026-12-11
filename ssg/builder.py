@@ -8,6 +8,7 @@ import jinja2
 from uuid import uuid7
 import json
 import sys
+from collections import defaultdict
 
 from jinja2.ext import DebugExtension
 
@@ -75,9 +76,14 @@ async def build_site(root_path: Path, public_origin: str, *, keep_build_root: bo
 		[context.render_project(slug, metadata, projects_metadata, per_post_metadata) for slug, metadata in per_project_metadata.items()]
 
 		# Render the project index
+		projects_per_year: defaultdict[int, dict[str, ProjectMetadata]] = defaultdict(dict)
+		for project_slug, metadata in per_project_metadata.items():
+			year = int(metadata["created_at"].split("-")[0])
+			projects_per_year[year][project_slug] = metadata
 		context.render_template(
 			source_path / "projects" / "index.html",
 			context={
+				"projects_per_year": projects_per_year,
 				"per_project_metadata": per_project_metadata,
 				"projects_metadata": projects_metadata
 			}
@@ -171,6 +177,8 @@ class _BuildContext:
 		Additional context:
 			len:
 				The stdlib :func:`len` function
+			Path:
+				The pathlib :func:`Path` class
 			ssg:
 				template_name:
 					The name of the template
@@ -210,6 +218,7 @@ class _BuildContext:
 		context = context or {}
 		context.update({
 			"len": len,
+			"Path": Path,
 			"ssg": {
 				"template_name": template_name,
 				"template_path": template_path,

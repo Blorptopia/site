@@ -16,17 +16,15 @@
 		</p>
 	</details>
 	<div id="projects">
-		{% for project_slug, project_metadata in per_project_metadata.items() | sort(attribute="1.created_at", reverse=True) %}
-			{% set project_creation_year = project_metadata.created_at.split("-")[0] %}
-			{% if loop.previtem is defined %}
-				{% set prev_project_creation_year = loop.previtem[1].created_at.split("-")[0] %}
-				{% if project_creation_year != prev_project_creation_year %}
-					<h2 class="year-heading">{{ project_creation_year }}</h2>
-				{% endif %}
-			{% else %}
-				<h2 class="year-heading">{{ project_creation_year }}</h2>
-			{% endif %}
-			{{ project_preview.preview(project_slug) }}
+		{% for year, projects in projects_per_year.items() | sort(attribute="0", reverse=True) %}
+			<div class="year-of-projects" data-year="{{ year }}">
+				<h2 class="year-heading">{{ year }}</h2>
+				<div class="projects-container">
+					{% for project_slug, project_metadata in projects.items() %}
+						{{ project_preview.preview(project_slug, subgrid=True) }}
+					{% endfor %}
+				</div>
+			</div>
 		{% endfor %}
 	</div>
 {% endblock %}

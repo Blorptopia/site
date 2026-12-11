@@ -47,3 +47,7 @@ nav {
 :target {
 	background: #ffff0055;
 }
+
+a {
+	text-underline-offset: .25rem;
+}

@@ -11,41 +11,27 @@
 	<link rel="stylesheet" href="/projects/preview.css">
 {% endmacro %}
 
-{% macro preview(slug) %}
+{% macro preview(slug, subgrid = False) %}
 	{% set metadata = per_project_metadata[slug] %}
 	{% set project_creation_year = metadata.created_at.split("-")[0] %}
-	<div class="project" href="/projects/{{ slug }}" data-year="{{ project_creation_year }}">
-		<div class="content">
-			<div class="heading">
-				<a class="project-title" href="/projects/{{ slug | escape }}"><h2>{{ metadata.display_name }}</h2></a>
-				{% set employer = metadata.developed_with.employer %}
-				{% if employer == None %}
-					{% if metadata.developed_with.developers == 1 %}
-						<span class="developer-status">Solo project</span>
-					{% else %}
-						<span class="developer-status">Personal w/{{ metadata.developed_with.developers - 1 }} others</span>
-					{% endif %}
-				{% else %}
-					<span class="developer-status">@ {{ projects_metadata.employers[employer].display_name }}</span>
-				{% endif %}
-			</div>
-			<span class="summary">{{ metadata.summary }}</span>
-		</div>
-		<div class="metadata">
-			<div class="links">
-				<a href="/projects/{{ slug | escape }}">Details</a>
-				{% if "demo" in metadata.get("links", {}) %}
-					<a href="{{ metadata.links.demo }}">Demo</a>
-				{% endif %}
-				{% if "github" in metadata.get("links", {}) %}
-					<a href="{{ metadata.links.github }}">GitHub</a>
-				{% endif %}
-			</div>
-			<div class="tags">
+	{% set project_path = ssg.template_path.parent / slug %}
+	{% set hero_path = project_path / "images" / "hero.png" %}
+	{% set project_classes = [
+		"project",
+		"subgrid" if subgrid else ""
+	] %}
+	<div class="{{ " ".join(project_classes).strip() }}" href="/projects/{{ slug }}">
+		{% if hero_path.exists() %}
+			<img class="hero" src="/projects/{{ slug | escape }}/images/hero.png" alt="" loading="lazy">
+		{% endif %}
+		<div class="details">
+			<h2><a href="/projects/{{ slug }}">{{ metadata.display_name }}</a></h2>
+			<p class="summary">{{ metadata.summary }}</p>
+			<p>
 				{% for tag in metadata.tags %}
-					<a class="tag" data-tag-name="{{ tag | escape }}" href="/projects/?tag={{ tag | escape }}">{{ projects_metadata["tags"][tag].display_name | escape }}</a>
+					<a class="tag" data-tag-name="{{ tag | escape }}" href="/projects/?tag={{ tag | escape }}">#{{ projects_metadata["tags"][tag].display_name | escape }}</a>
 				{% endfor %}
-			</div>
+			</p>
 		</div>
 	</div>
 {% endmacro %}
