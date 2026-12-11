@@ -15,14 +15,16 @@
 	{% set metadata = per_project_metadata[slug] %}
 	{% set project_creation_year = metadata.created_at.split("-")[0] %}
 	{% set project_path = ssg.template_path.parent / slug %}
-	{% set hero_path = project_path / "images" / "thumbnail.png" %}
+	{% set thumbnail_path = project_path / "images" / "thumbnail.png" %}
 	{% set project_classes = [
 		"project",
 		"subgrid" if subgrid else ""
 	] %}
 	<div class="{{ " ".join(project_classes).strip() }}" href="/projects/{{ slug }}">
-		{% if hero_path.exists() %}
-			<img class="hero" src="/projects/{{ slug | escape }}/images/thumbnail.png" alt="" loading="lazy">
+		{% if thumbnail_path.exists() %}
+			<img class="thumbnail" src="/projects/{{ slug | escape }}/images/thumbnail.png" alt="" loading="lazy">
+		{% else %}
+			<span class="fallback-thumbnail" aria-hidden="true">?</span>
 		{% endif %}
 		<div class="details">
 			<h2><a href="/projects/{{ slug }}">{{ metadata.display_name }}</a></h2>

@@ -33,10 +33,15 @@ a {
 		flex-wrap: wrap;
 		gap: .5rem;
 	}
-	.hero {
+	.thumbnail {
 		grid-area: hero;
 		width: 20rem;
 		border: none;
+	}
+	.fallback-thumbnail {
+		display: grid;
+		place-items: center;
+		font-size: 5rem;
 	}
 
 }
