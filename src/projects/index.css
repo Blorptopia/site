@@ -26,10 +26,22 @@
 	display: none;
 }
 .projects-container {
-	display: grid;
-
-	grid-template-columns: subgrid;
-	grid-column: span 2;
-
 	gap: 1rem;
+}
+@media (min-width: 800px) {
+	.projects-container {
+		display: grid;
+
+		grid-template-columns: subgrid;
+		grid-column: span 2;
+	}
+}
+@media (max-width: 800px) {
+	#projects {
+		grid-template-columns: 1fr;
+	}
+	.projects-container {
+		display: flex;
+		flex-direction: column;
+	}
 }

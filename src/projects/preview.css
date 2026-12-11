@@ -10,11 +10,13 @@ a {
 	display: flex;
 	gap: 2rem;
 
-	&.subgrid {
-		display: grid;
-		grid-template-columns: subgrid;
-		grid-column: span 2;
-		grid-template-areas: "hero details";
+	@media (min-width: 800px) {
+		&.subgrid {
+			display: grid;
+			grid-template-columns: subgrid;
+			grid-column: span 2;
+			grid-template-areas: "hero details";
+		}
 	}
 
 	.details {
@@ -42,6 +44,12 @@ a {
 		display: grid;
 		place-items: center;
 		font-size: 5rem;
+	}
+
+	@media (max-width: 800px) {
+		.thumbnail,.fallback-thumbnail {
+			display: none;
+		}
 	}
 
 }
