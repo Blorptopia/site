@@ -1,0 +1,8 @@
+{% extends "projects/base.html" %}
+{% block page_content %}
+	{{ super() }}
+	<h2>How does it work?</h2>
+	<p>
+		Backseat works by being its own Wayland compositor, handling input events and sending it to the relevant windows. The screen is then rendered to a buffer, which is encoded over h264 and broadcasted to all users over WebRTC.
+	</p>
+{% endblock %}

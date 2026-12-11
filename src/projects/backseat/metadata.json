@@ -1,0 +1,13 @@
+{
+	"display_name": "Backseat",
+	"summary": "A Linux desktop online in the browser. Shared between all users, where each user gets their own mouse and keyboard.",
+	"developed_with": {
+		"employer": null,
+		"developers": 1
+	},
+	"tags": [
+		"rust"
+	],
+	"created_at": "2026-09-18",
+	"links": {}
+}
