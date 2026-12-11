@@ -52,7 +52,7 @@ async def gen_post(root_path: Path, title: str, *, slug: str | None = None) -> N
 
 async def gen_project(root_path: Path, title: str, *, slug: str | None = None) -> None:
 	slug = slug or title.lower().replace(" ", "-")
-	project_path = root_path / "src" / "posts" / slug
+	project_path = root_path / "src" / "projects" / slug
 	
 	if project_path.is_dir():
 		raise ValueError("project with that slug already exists")
