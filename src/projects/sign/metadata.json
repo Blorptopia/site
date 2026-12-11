@@ -2,7 +2,7 @@
 	"display_name": "Sign",
 	"summary": "Client-side router similar to Svelte's router for web components. Made to support single-file builds and layouts similar to what Svelte-Kit supports",
 	"developed_with": {
-		"employer": null,
+		"employer": "drammen_kommune",
 		"developers": 1
 	},
 	"tags": [],
