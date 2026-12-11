@@ -20,7 +20,7 @@
 			<div class="year-of-projects" data-year="{{ year }}">
 				<h2 class="year-heading">{{ year }}</h2>
 				<div class="projects-container">
-					{% for project_slug, project_metadata in projects.items() %}
+					{% for project_slug, project_metadata in projects.items() | sort(attribute="1.created_at", reverse=True) %}
 						{{ project_preview.preview(project_slug, subgrid=True) }}
 					{% endfor %}
 				</div>
