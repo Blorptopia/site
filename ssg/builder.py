@@ -35,6 +35,7 @@ async def build_site(root_path: Path, public_origin: str, *, keep_build_root: bo
 		await context.copy_over_assets()
 
 		# Render "static" pages that have no metadata connection
+		context.render_template(source_path / "contact/index.html")
 
 		# Render blogs
 		per_post_metadata: dict[str, PostMetadata] = {}
